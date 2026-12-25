@@ -1,45 +1,49 @@
 ---
-import '../styles/global.css';
 const {
-    email = "mdrambots@gmail.com",
+    email = 'mdrambots@gmail.com',
     socialLinks = [
-        { label: 'Instagram', href :"https://www.instagram.com/mdrambots/" },
-    { label: 'Github', href: "https://github.com/RambotsPurple" }
-],
+        { label: 'Instagram', href: 'https://www.instagram.com/mdrambots/' },
+        { label: 'GitHub', href: 'https://github.com/RambotsPurple' },
+    ],
 } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer id="contact" class="site-footer">
     <div class="footer-content">
-        <div>
+        <div class="footer-intro">
             <a class="brand" href="/">
-                <!-- add logo here no background --> 
+                <img src="/favicon.svg" alt="" width="44" height="44" />
+                Mount Doug Robotics
             </a>
-            <h3 class ="text-lg">Home of: </h3>
-            <p class ="text-violet-400">RambotsPurple#24622</p>
-            <p class ="text-amber-200">RambotsYellow#22557</p>
-            <p class ="text-shadow-zinc-700" >BLXCKOUT#33804</p>
-
+            <p>	Non Sine Labore Premium <br>
+            (No reward without effort)</p>
         </div>
         <div>
-            <h2>Contact</h2>
-            {email ? <a href={`mailto:${email}`}>{email}</a> : <p>Contact email coming soon</p>}
+            <h2>Our teams</h2>
+            <ul class="team-list">
+                <li><span class="text-violet-300">Rambots Purple</span> #24622</li>
+                <li><span class="text-amber-200">Rambots Yellow</span> #22557</li>
+                <li><span class="text-white">BLXCKOUT</span> #33804</li>
+            </ul>
         </div>
-        <nav aria-label="Social links">
-            <h2>Follow along</h2>
+        <div>
+            <h2>Get in touch</h2>
             <ul>
-                {socialLinks.map(({ label, href }:{ label: string , href: string}) => (
-                    <li>
-                        {href ? <a href={href} target="_blank">{label}</a> : <span>{label}</span>}
-                    </li>
+                {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+                {socialLinks.map(({ label, href }: { label: string; href: string }) => (
+                    <li><a href={href} target="_blank" rel="noopener noreferrer">{label} &nearr;</a></li>
                 ))}
             </ul>
-        </nav>
+        </div>
     </div>
     <div class="footer-bottom">
         <p>&copy; <span data-footer-year>{year}</span> MDRAMS. All rights reserved.</p>
-        <a  href="/sponsor-page" >Sponsor us</a>
+        <nav aria-label="Footer">
+            <a href="/#sponsors">Our sponsors</a>
+            <a href="/sponsor-page">Sponsor us</a>
+            <a href="#top">Back to top &uarr;</a>
+        </nav>
     </div>
 </footer>
 

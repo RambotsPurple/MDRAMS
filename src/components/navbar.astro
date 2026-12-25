@@ -1,8 +1,8 @@
 <header class="site-header" data-mobile-nav>
     <div class="nav-shell">
-        <a class="brand" href="/" aria-label="MDRAMS home">
-            <img src="/mstile-70x70.png" alt="MDRAMS" width="70" height="70" />
-            <!-- add logo here no background --> 
+        <a class="brand" href="/" aria-label="MDRambots home">
+            <img src="/favicon.svg" alt="" width="42" height="42" />
+            MDRambots
         </a>
         <button class="menu-toggle" type="button" aria-expanded="true" aria-controls="primary-navigation" hidden>
             Menu <span class="menu-icon" aria-hidden="true"></span>
@@ -10,9 +10,10 @@
         <nav id="primary-navigation" class="nav-panel" aria-label="Main navigation">
             <div class="nav-inner">
                 <div class="nav-links">
-                    <a href="/#Impact">Impact</a>
-                    <a href="/#projects">About</a>
-                    <a href="/sponsor-page">Sponsor us!</a>
+                    <a href="/resources">Resources</a>
+                    <a href="/media">Media</a>
+                    <a href="#contact">Contact</a>
+                    <a class="sponsor-link" href="/sponsor-page">Sponsor us <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </nav>
@@ -21,6 +22,14 @@
 
 <script>
     const header = document.querySelector<HTMLElement>('[data-mobile-nav]');
+    const hero = document.querySelector('[data-hero]');
+    if (header && hero) {
+        const height = header.querySelector('.brand')!.clientHeight;
+        const observer = new IntersectionObserver(([entry]) => {
+            header.toggleAttribute('data-over-hero', entry.isIntersecting);
+        }, { rootMargin: `-${height}px 0px 0px` });
+        observer.observe(hero);
+    }
     const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
     const panel = header?.querySelector<HTMLElement>('.nav-panel');
     if (header && toggle && panel) {

@@ -1,9 +1,102 @@
 ---
-import '../styles/global.css';
+import { existsSync } from 'node:fs';
 import Layout from '../layout/layout.astro';
+
+const packageUrl = '/sponsorship-package.pdf';
+const hasPackage = existsSync(`public${packageUrl}`);
+
+type Sponsor = { name: string; src: string };
+const tiers: { name: string; color: string; sponsors: Sponsor[] }[] = [
+    { name: 'Platinum', color: '#b9cfe2', sponsors: [
+        // { name: 'Sponsor name', src: '/sponsors/logo.svg' },
+    ] },
+    { name: 'Gold', color: '#edb636', sponsors: [] },
+    { name: 'Silver', color: '#a2a5b0', sponsors: [] },
+    { name: 'Bronze', color: '#bd7246', sponsors: [] },
+];
 ---
-<Layout title="MDRAMS / SPONSOR US!">
-	<h1>hello</h1>
+
+<Layout title="Sponsor us | Mount Doug Robotics">
+    <div class="bg-(--color-rosy-granite-50) px-5 py-8 text-(--color-space-indigo-900) md:py-12">
+        <div class="mx-auto grid max-w-[max(64rem,75vw)] gap-5 md:grid-cols-[3fr_2fr]">
+            <section class="rounded-xs bg-white p-6 lg:p-9">
+                <h1 class="text-4xl font-bold tracking-tight lg:text-5xl">Lorem ipsum</h1>
+                <h2 class="mt-3 text-xl font-semibold text-(--color-indigo-velvet-600)">Dolor sit amet, consectetur adipiscing elit</h2>
+                <p class="mt-4 text-lg leading-relaxed text-(--color-rosy-granite-700)">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+                    Excepteur sint occaecat cupidatat non proident.
+                </p>
+            </section>
+
+            <section class="flex flex-col items-start justify-center rounded-xs bg-(--color-indigo-velvet-700) p-6 text-white lg:p-9">
+                <h2 class="text-3xl font-bold tracking-tight lg:text-4xl">Sponsorship package</h2>
+                <p class="mt-3 text-lg text-(--color-indigo-velvet-100)">Meet our teams and explore our four sponsorship tiers.</p>
+                <a href={hasPackage ? packageUrl : undefined} download={hasPackage} aria-disabled={!hasPackage}
+                    class="mt-6 inline-flex items-center gap-4 rounded-xs bg-white px-5 py-3 text-lg font-bold text-(--color-indigo-velvet-700) [&[href]]:hover:bg-(--color-indigo-velvet-100) aria-disabled:cursor-not-allowed aria-disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    Download now
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+                    </svg>
+                </a>
+                {!hasPackage && <p class="mt-2 text-sm">PDF coming soon</p>}
+            </section>
+
+            <section class="rounded-xs bg-white p-6 md:col-span-2 lg:p-9">
+                <h2 class="text-3xl font-bold tracking-tight">Sponsorship tiers</h2>
+                <div class="mt-5 grid gap-3">
+                    {tiers.map(({ name, color, sponsors }, index) => (
+                        <details open class="border-l-4" style={{ borderColor: color }}>
+                            <summary class="flex cursor-pointer items-center justify-between bg-(--color-shadow-grey-50) px-5 py-3 text-xl font-bold hover:bg-(--color-shadow-grey-100)">
+                                <span class="flex items-center gap-3">
+                                    {name}
+                                    <span aria-hidden="true" class="flex -skew-x-12 gap-1">
+                                        {Array.from({ length: tiers.length - index }, () => (
+                                            <span class="h-5 w-2" style={{ backgroundColor: color }}></span>
+                                        ))}
+                                    </span>
+                                </span>
+                                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m4 7 6 6 6-6" />
+                                </svg>
+                            </summary>
+                            <ul class="grid grid-cols-2 gap-3 p-3 sm:grid-cols-4">
+                                {sponsors.length ? sponsors.map(({ name, src }) => (
+                                    <li class="grid h-24 place-items-center">
+                                        <img src={src} alt={name} loading="lazy" class="h-20 w-full max-w-44 object-contain" />
+                                    </li>
+                                )) : Array.from({ length: 4 }, () => (
+                                    <li aria-hidden="true" class="grid h-24 place-items-center bg-(--color-rosy-granite-50) text-center font-semibold text-(--color-rosy-granite-600)">
+                                        Sponsor logo
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    ))}
+                </div>
+            </section>
+        </div>
+    </div>
 </Layout>
 
+<style>
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary svg { transform: rotate(180deg); }
 
+    @media (prefers-reduced-motion: no-preference) {
+        details { --motion: 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+        summary svg { transition: transform var(--motion); }
+
+        @supports (interpolate-size: allow-keywords) {
+            details::details-content {
+                interpolate-size: allow-keywords;
+                height: 0;
+                overflow: clip;
+                transition: height var(--motion), content-visibility var(--motion) allow-discrete;
+            }
+            details[open]::details-content { height: auto; }
+        }
+    }
+</style>

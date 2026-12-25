@@ -12,8 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.8",
+    "astro": "^7.5.3",
     "tailwindcss": "^4.3.5"
   }
 }

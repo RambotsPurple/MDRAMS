@@ -1,3 +1,27 @@
-<section class="h-lvh bg-amber-500">
-    h
+---
+const logos: { name: string; src: string }[] = [
+    // { name: 'Sponsor name', src: '/sponsors/logo.svg' },
+];
+---
+
+<section id="sponsors" aria-labelledby="sponsors-title" class="py-16 md:py-24">
+    <h2 id="sponsors-title" class="text-3xl font-bold tracking-tight text-(--color-space-indigo-900) md:text-5xl">
+        Made possible by our sponsors
+    </h2>
+    <p class="mt-4 max-w-2xl leading-relaxed text-(--color-rosy-granite-600)">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+    <ul class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+        {logos.length ? logos.map(({ name, src }) => (
+            <li class="grid h-28 place-items-center">
+                <img src={src} alt={name} loading="lazy" class="h-20 w-full max-w-44 object-contain" />
+            </li>
+        )) : Array.from({ length: 8 }, () => (
+            <li aria-hidden="true" class="grid h-28 place-items-center rounded-xs bg-(--color-rosy-granite-50) font-semibold text-(--color-rosy-granite-600)">
+                Sponsor logo
+            </li>
+        ))}
+    </ul>
 </section>

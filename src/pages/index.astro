@@ -1,14 +1,18 @@
 ---
 import '../styles/global.css';
 import Layout from '../layout/layout.astro';
+import AboutSection from '../components/about-section.astro';
 import SponsorsSection from '../components/sponsors-section.astro';
 import Hero from '../components/hero.astro';
 import Impact from '../components/impact.astro';
 ---
 <Layout title="MDRAMS">
 	<Hero></Hero>
-	<SponsorsSection></SponsorsSection>
-	<Impact></Impact>
+	<div class="home-content text-left">
+		<AboutSection />
+		<SponsorsSection />
+		<Impact />
+	</div>
 </Layout>
 
 
