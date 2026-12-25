@@ -83,6 +83,17 @@
     min-height: 100vh;
     min-height: 100dvh;
 }
+@media screen and (forced-colors: none) {
+    .site-layout::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        background: url('/grain.svg') repeat;
+        opacity: 0.12;
+    }
+}
 .site-layout > main {
     flex: 1;
     min-width: 0;
