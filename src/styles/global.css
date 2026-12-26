@@ -84,6 +84,19 @@
     min-height: 100dvh;
 }
 @media screen and (forced-colors: none) {
+    .page-grid {
+        --grid-line: rgb(93 70 185 / 6%);
+        background-image:
+            linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        background-size: 40px 40px;
+        background-position: center top;
+    }
+    .page-grid.grid-light { --grid-line: rgb(255 255 255 / 6%); }
+    @media (min-width: 48rem) {
+        #sponsors > .page-grid { background-position: right top; }
+    }
+
     .site-layout::after {
         content: '';
         position: fixed;
@@ -106,12 +119,12 @@ html { scroll-padding-top: var(--header-height); }
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--color-indigo-velvet-500);
+    background-color: var(--color-indigo-velvet-500);
     color: var(--color-rosy-granite-100);
     transition: background-color 220ms ease;
 }
 [data-hero] { margin-top: calc(-1 * var(--header-height)); }
-.site-header[data-over-hero] { background-color: transparent; }
+.site-header[data-over-hero] { background: transparent; }
 @media (max-width: 767px) {
     .site-header[data-open='true'] { background-color: var(--color-indigo-velvet-500); }
 }
@@ -190,12 +203,28 @@ html { scroll-padding-top: var(--header-height); }
     margin-top: 0.5rem;
     padding-inline: 1rem;
     border-radius: 2px;
-    background: white;
+    background-color: white;
     color: var(--color-indigo-velvet-700);
     font-weight: 700;
     outline-color: white;
 }
-.site-header .nav-links .sponsor-link:hover { background-color: var(--color-indigo-velvet-100); }
+.sponsor-link {
+    --fill: 0%;
+    background-image: linear-gradient(var(--color-yellow-300), var(--color-yellow-300));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: var(--fill) 100%;
+}
+.site-header .nav-links .sponsor-link:is(:hover, :focus-visible),
+.sponsor-link:is(:hover, :focus-visible) {
+    --fill: 100%;
+    background-color: white;
+    color: var(--color-space-indigo-950);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .sponsor-link span { transition: transform 220ms ease-out; }
+    .sponsor-link:is(:hover, :focus-visible) span { transform: translateX(4px); }
+}
 @media (min-width: 768px) {
     .site-header .nav-shell { position: relative; }
     .site-header .menu-toggle { display: none; }
@@ -212,7 +241,7 @@ html { scroll-padding-top: var(--header-height); }
 /* Footer */
 .site-footer {
     padding: 1.75rem clamp(1.5rem, 5vw, 4rem) 1rem;
-    background: var(--color-rosy-granite-900);
+    background-color: var(--color-rosy-granite-900);
     color: var(--color-rosy-granite-200);
     font-size: 1.0625rem;
     line-height: 1.5;

@@ -1,0 +1,43 @@
+---
+import type { Sponsor } from '../data/sponsors';
+
+interface Props {
+    logos: Sponsor[];
+    variant?: 'home' | 'tier';
+}
+
+const { logos, variant = 'tier' } = Astro.props;
+const home = variant === 'home';
+const tile = home ? 'h-28 md:max-xl:h-20' : 'h-24';
+---
+
+<ul class:list={[
+    'flex flex-wrap content-center justify-center',
+    home ? 'px-5 py-12 md:px-(--inner) md:py-16 xl:[--columns:4]'
+         : 'p-3 sm:[--columns:4]',
+]}>
+    {logos.length ? logos.map(({ name, src, link }) => (
+        <li class:list={['grid min-w-0 place-items-center', tile]}>
+            <a href={link} target="_blank" rel="noopener noreferrer">
+                <img src={src} alt={name} loading="lazy" class="h-20 w-full max-w-44 object-contain" />
+            </a>
+        </li>
+    )) : (
+        <li class:list={[
+            'grid place-items-center rounded-xs bg-(--color-rosy-granite-50) text-center font-semibold text-(--color-rosy-granite-600)',
+            tile,
+        ]}>
+            Be The First!
+        </li>
+    )}
+</ul>
+
+<style>
+    ul {
+        --gap: 0.75rem;
+        gap: var(--gap);
+    }
+    li {
+        flex-basis: calc((100% + var(--gap)) / var(--columns, 2) - var(--gap));
+    }
+</style>

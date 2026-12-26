@@ -1,0 +1,26 @@
+---
+interface Props {
+    title: string;
+    links: { source: string; title: string; href: string }[];
+}
+const { title, links } = Astro.props;
+---
+
+<section class="mt-12">
+    <h2 class="border-b-2 border-(--color-indigo-velvet-500) pb-3 text-3xl font-bold">{title}</h2>
+    <ul class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
+        {links.map((link) => (
+            <li>
+                <a href={link.href} target="_blank" rel="noopener noreferrer"
+                    class="flex h-full min-h-36 flex-col justify-between gap-5 rounded-xs bg-(--color-indigo-velvet-50) p-5 hover:bg-(--color-indigo-velvet-100) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700">
+                    <span class="flex items-center justify-between gap-2 font-semibold text-(--color-indigo-velvet-600)">
+                        {link.source}
+                        <span aria-hidden="true" class="text-xl">&nearr;</span>
+                    </span>
+                    <span class="text-xl font-bold leading-tight">{link.title}</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+</section>

@@ -1,148 +1,23 @@
 ---
 import { existsSync } from 'node:fs';
+import PageSection from '../components/page-section.astro';
+import ResourceCards from '../components/resources/resource-cards.astro';
+import ResourceCollection from '../components/resources/resource-collection.astro';
+import { collections, resources } from '../data/resources';
 import Layout from '../layout/layout.astro';
 
 const portfolioUrl = '/portfolio.pdf';
 const hasPortfolio = existsSync(`public${portfolioUrl}`);
-
-const collections = [
-    {
-        title: 'Portfolios & outreach',
-        links: [
-            {
-                source: 'Hivemind Robotics',
-                title: 'FTC and FRC portfolio collection',
-                href: 'https://portfolios.hivemindrobotics.net/',
-            },
-            {
-                source: 'FTC 23511 · Canva',
-                title: 'Worlds DECODE portfolio',
-                href: 'https://www.canva.com/design/DAHIu4IVaks/SyFWP05CxuJjVJNqAe8cew/view?utm_content=DAHIu4IVaks&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h3adc25a68f',
-            },
-            {
-                source: 'FTC 23511 · Canva',
-                title: 'Engineering portfolio',
-                href: 'https://www.canva.com/design/DAHAkUqqtCA/EbwzWXhiqSZSVpFG4em5sw/view',
-            },
-            {
-                source: 'FTC 23511 · Canva',
-                title: '2025–26 Worlds banners',
-                href: 'https://www.canva.com/design/DAHKUYWzi2g/KkvW1F6rDoGj9I2p7qKJxQ/view?utm_content=DAHKUYWzi2g&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4054e1921b',
-            },
-        ],
-    },
-    {
-        title: 'Team documentation & branding',
-        links: [
-            {
-                source: 'Rambots Purple · FTC 24622',
-                title: 'Engineering portfolio',
-                href: 'https://www.canva.com/design/DAGyzC2Z-48/r0GKNjh0liy7iW4UKuScKg/view?utm_content=DAGyzC2Z-48&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
-            },
-            {
-                source: 'Cobalt Colts · FTC 6547',
-                title: 'Team documentation',
-                href: 'https://ftc6547.wixsite.com/mysite/documentation',
-            },
-            {
-                source: 'Team 254',
-                title: 'Documents & code',
-                href: 'https://www.team254.com/resources/',
-            },
-            {
-                source: 'CTRL ALT FTC',
-                title: 'Control theory for FTC teams',
-                href: 'https://www.ctrlaltftc.com/',
-            },
-            {
-                source: 'Team 254',
-                title: 'Branding',
-                href: 'https://www.team254.com/resources/identity/',
-            },
-        ],
-    },
-    {
-        title: 'Grants & funding',
-        links: [
-            {
-                source: 'FIRST',
-                title: 'Team grant opportunities',
-                href: 'https://www.firstinspires.org/programs/team-grant-opportunities',
-            },
-            {
-                source: 'POBots',
-                title: 'The Grant Database',
-                href: 'https://pobots.com/grants/',
-            },
-            {
-                source: 'FIRST Grant Finder',
-                title: 'Search for team grants',
-                href: 'https://first-grant-finder.vercel.app/',
-            },
-        ],
-    },
-];
-
-const resources = [
-    {
-        title: 'Team code',
-        description: 'Explore the Rambots Purple repositories on GitHub.',
-        label: 'View GitHub',
-        href: 'https://github.com/RambotsPurple',
-    },
-    {
-        title: 'Sponsorship',
-        description: 'Explore our four sponsorship tiers and find the sponsorship package.',
-        label: 'View sponsorships',
-        href: '/sponsor-page',
-    },
-    {
-        title: 'Team photos',
-        description: 'See our team on the competition field and find our latest updates.',
-        label: 'Browse media',
-        href: '/media',
-    },
-];
 ---
 
 <Layout title="Resources | Mount Doug Robotics">
-    <section class="home-content py-12 text-(--color-space-indigo-900) md:py-20">
-        <h1 class="border-b-2 border-(--color-indigo-velvet-500) pb-4 text-4xl font-bold tracking-wide md:text-6xl">Resources</h1>
-        <ul class="mt-8 grid gap-5 md:grid-cols-3">
-            {resources.map(({ title, description, label, href }) => (
-                <li class="flex flex-col rounded-xs bg-(--color-indigo-velvet-50) p-6 lg:p-8">
-                    <h2 class="text-2xl font-bold">{title}</h2>
-                    <p class="mt-3 mb-8 leading-relaxed text-(--color-rosy-granite-700)">{description}</p>
-                    <a class="mt-auto self-start font-bold text-(--color-indigo-velvet-600) hover:underline" href={href}>
-                        {label} <span aria-hidden="true">&rarr;</span>
-                    </a>
-                </li>
-            ))}
-        </ul>
+    <PageSection title="Resources">
+        <ResourceCards resources={resources} />
+        {collections.map(collection => <ResourceCollection {...collection} />)}
 
-        {collections.map(({ title, links }) => (
-            <section class="mt-12">
-                <h2 class="border-b-2 border-(--color-indigo-velvet-500) pb-3 text-3xl font-bold">{title}</h2>
-                <ul class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
-                    {links.map((link) => (
-                        <li>
-                            <a href={link.href} target="_blank" rel="noopener noreferrer"
-                                class="flex h-full min-h-36 flex-col justify-between gap-5 rounded-xs bg-(--color-indigo-velvet-50) p-5 hover:bg-(--color-indigo-velvet-100) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-700">
-                                <span class="flex items-center justify-between gap-2 font-semibold text-(--color-indigo-velvet-600)">
-                                    {link.source}
-                                    <span aria-hidden="true" class="text-xl">&nearr;</span>
-                                </span>
-                                <span class="text-xl font-bold leading-tight">{link.title}</span>
-                                <span class="sr-only">(opens in a new tab)</span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-        ))}
         <div class="mt-8 flex flex-wrap gap-6 font-bold text-(--color-indigo-velvet-600)">
             {hasPortfolio && <a class="hover:underline" href={portfolioUrl} download>Download our portfolio (PDF)</a>}
             <a class="hover:underline" href="mailto:mdrambots@gmail.com?subject=Community%20outreach">Email us about outreach &rarr;</a>
         </div>
-    </section>
+    </PageSection>
 </Layout>

@@ -1,18 +1,17 @@
 ---
-import '../styles/global.css';
 import Layout from '../layout/layout.astro';
-import AboutSection from '../components/about-section.astro';
-import SponsorsSection from '../components/sponsors-section.astro';
-import Hero from '../components/hero.astro';
-import Impact from '../components/impact.astro';
+import AboutSection from '../components/index/about-section.astro';
+import SponsorsSection from '../components/index/sponsors-section.astro';
+import Hero from '../components/index/hero.astro';
+import Impact from '../components/index/impact.astro';
 ---
 <Layout title="MDRAMS">
-	<Hero></Hero>
-	<div class="home-content text-left">
+	<Hero />
+	<div class="page-grid grid-light bg-(--color-indigo-velvet-500)">
 		<AboutSection />
-		<SponsorsSection />
+	</div>
+	<SponsorsSection />
+	<div class="home-content text-left">
 		<Impact />
 	</div>
 </Layout>
-
-

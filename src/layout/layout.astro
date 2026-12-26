@@ -14,10 +14,10 @@ import Footer from "../components/footer.astro";
 		<title>{Astro.props.title}</title>
 	</head>
 	<body class="site-layout font-sans bg-rosy-granite-950">
-		<Navbar></Navbar>
-		<main class="inline-block">
+		<Navbar />
+		<main class="page-grid inline-block">
 			<slot></slot>
 		</main>
-		<Footer></Footer>
+		<Footer />
 	</body>
 </html>

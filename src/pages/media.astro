@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import PageSection from '../components/page-section.astro';
+import PhotoGallery from '../components/media/photo-gallery.astro';
 import Layout from '../layout/layout.astro';
 import teamPhoto from '../assets/media/hero.jpg';
 
@@ -13,19 +14,10 @@ const photos = [
 ---
 
 <Layout title="Media | Mount Doug Robotics">
-    <section class="home-content py-12 text-(--color-space-indigo-900) md:py-20">
-        <h1 class="border-b-2 border-(--color-indigo-velvet-500) pb-4 text-4xl font-bold tracking-wide md:text-6xl">Media</h1>
-        <div class="mt-8 grid gap-6 md:grid-cols-2">
-            {photos.map(({ image, alt, caption }, index) => (
-                <figure class="first:col-span-full">
-                    <Image src={image} alt={alt} width={index === 0 ? 1600 : 900}
-                        loading={index === 0 ? 'eager' : 'lazy'} class="w-full rounded-xs" />
-                    <figcaption class="mt-2 font-semibold">{caption}</figcaption>
-                </figure>
-            ))}
-        </div>
+    <PageSection title="Media">
+        <PhotoGallery photos={photos} />
         <a href="https://www.instagram.com/mdrambots/" class="mt-8 inline-block rounded-xs bg-(--color-indigo-velvet-600) px-5 py-3 font-bold text-white hover:bg-(--color-indigo-velvet-700)">
             Follow @mdrambots on Instagram <span aria-hidden="true">&nearr;</span>
         </a>
-    </section>
+    </PageSection>
 </Layout>

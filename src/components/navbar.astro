@@ -1,4 +1,8 @@
-<header class="site-header" data-mobile-nav>
+---
+import SponsorLink from './sponsor-link.astro';
+---
+
+<header class="site-header page-grid grid-light" data-mobile-nav>
     <div class="nav-shell">
         <a class="brand" href="/" aria-label="MDRambots home">
             <img src="/favicon.svg" alt="" width="42" height="42" />
@@ -12,7 +16,7 @@
                 <div class="nav-links">
                     <a href="/resources">Resources</a>
                     <a href="/media">Media</a>
-                    <a class="sponsor-link" href="/sponsor-page">Sponsor us <span aria-hidden="true">→</span></a>
+                    <SponsorLink />
                 </div>
             </div>
         </nav>

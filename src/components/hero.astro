@@ -1,27 +1,163 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import hero from '../assets/media/hero.jpg';
+
+const extras = import.meta.glob<{ default: ImageMetadata }>(
+    '../assets/media/hero/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF,Heic,HEIF}',
+    { eager: true }
+);
+
+const photos = [hero, ...Object.keys(extras)
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .map(path => extras[path].default)];
+
+const images = await Promise.all(photos.map(async src => {
+    const image = await getImage({ src, width: Math.min(src.width, 1920), format: 'webp' });
+    return image.src;
+}));
+
+const slides = [...new Set(images)];
 ---
 
-<section data-hero aria-labelledby="hero-title" class="relative isolate flex min-h-svh items-center justify-center bg-(--color-space-indigo-950) px-[clamp(1.5rem,5vw,4rem)] pt-28 pb-28 text-center text-white">
-    <Image
-        src={hero}
-        alt="MDRAMS students posing with their robot on the competition field"
-        loading="eager"
-        fetchpriority="high"
-        class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-    />
+<section data-hero aria-labelledby="hero-title" class="relative isolate flex min-h-svh items-end bg-(--color-space-indigo-950) px-[clamp(1.5rem,5vw,4rem)] pt-28 pb-24 md:pb-20 text-left text-white">
+    <div class="absolute inset-0 -z-20 overflow-hidden" data-slides={JSON.stringify(slides)} aria-hidden="true">
+        <img src={slides[0]} alt="" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+    </div>
+    {slides.length > 1 && (
+        <div data-controls hidden class="dots absolute bottom-6 right-6 flex max-w-[calc(100%-3rem)] overflow-x-auto" role="group" aria-label="Choose a hero photo">
+            {slides.map((_, index) => (
+                <button type="button" class="dot" aria-label={`Photo ${index + 1} of ${slides.length}`} aria-current={index === 0 ? 'true' : undefined}>
+                    <span><i></i></span>
+                </button>
+            ))}
+        </div>
+    )}
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[#0c0b19]/65"></div>
 
     <div>
         <h1 id="hero-title" class="text-[clamp(min(3rem,13vw),8vw,7rem)] leading-[0.98] font-semibold tracking-tight">
-           Mount Doug<br />
-            <span class="text-(--color-indigo-velvet-600)">Robotics</span>
+            <span class="block">MOUNT <div class="text-(--color-)">DOUG</div></span>
+            <span class="block text-(--color-indigo-velvet-200)">RAMBOTS</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-md text-lg leading-relaxed md:text-xl">
+        <p class="mt-6 max-w-md text-lg leading-relaxed md:text-xl">
            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                     Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                     Ut enim ad minim veniam, quis nostrud exercitation
         </p>
     </div>
 </section>
+
+
+<style>
+    .dots { scrollbar-width: none; }
+    .dot {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 1.75rem;
+        height: 2.75rem;
+        cursor: pointer;
+        outline-offset: -3px;
+    }
+    .dot span {
+        width: 0.5rem;
+        height: 0.5rem;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--color-indigo-velvet-300);
+    }
+    .dot:hover span { background: var(--color-indigo-velvet-200); }
+    .dot[aria-current] { width: 3.25rem; }
+    .dot[aria-current] span { width: 2.5rem; background: var(--color-indigo-velvet-600); }
+    .dot:not([aria-current]) i { display: none; }
+    .dot i { display: block; height: 100%; background: var(--color-indigo-velvet-200); transform-origin: left; }
+    @media (prefers-reduced-motion: no-preference) {
+        .dot, .dot span { transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    }
+</style>
+
+<script>
+    import { gsap } from 'gsap';
+    import { SplitText } from 'gsap/SplitText';
+
+    gsap.registerPlugin(SplitText);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const title = SplitText.create('#hero-title > span', { type: 'words,chars', tag: 'span' });
+        gsap.from(title.chars, {
+            yPercent: 45,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.035,
+            ease: 'power3.out',
+            onComplete: () => title.revert(),
+        }); 
+        gsap.from('#hero-title + p', { opacity: 0, y: 14, delay: 0.55, duration: 1 });
+    });
+
+    const stage = document.querySelector<HTMLElement>('[data-slides]');
+    const controls = document.querySelector<HTMLElement>('[data-controls]');
+    if (stage && controls) {
+        const urls: string[] = JSON.parse(stage.dataset.slides!);
+        const dots = controls.querySelectorAll<HTMLButtonElement>('.dot');
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        const imageClass = stage.querySelector('img')!.className;
+        let index = 0;
+        let request = 0;
+        let progress: Animation;
+
+        const syncPlayback = () => {
+            if (!motion.matches && !document.hidden) progress.play();
+            else progress.pause();
+        };
+
+        const select = async (target: number, automatic = false) => {
+            const id = ++request;
+            if (target === index) {
+                startProgress();
+                return;
+            }
+            progress.pause();
+            const photo = new Image();
+            photo.alt = '';
+            photo.className = imageClass;
+            photo.src = urls[target];
+            const ready = await photo.decode().then(() => true, () => false);
+            if (id !== request) return;
+            if (!ready || (automatic && (motion.matches || document.hidden))) {
+                startProgress();
+                return;
+            }
+            const previous = stage.lastElementChild!;
+            stage.append(photo);
+            gsap.fromTo(photo, { opacity: 0 }, {
+                opacity: 1,
+                duration: motion.matches ? 0 : 0.9,
+                ease: 'sine.inOut',
+                onComplete: () => previous.remove(),
+            });
+            dots[index].removeAttribute('aria-current');
+            index = target;
+            dots[index].setAttribute('aria-current', 'true');
+            controls.scrollLeft = dots[index].offsetLeft - controls.clientWidth / 2;
+            startProgress();
+        };
+
+        const startProgress = () => {
+            progress?.cancel();
+            const next = (index + 1) % urls.length;
+            const preload = new Image();
+            preload.src = urls[next];
+            const fill = dots[index].querySelector('i')!;
+            progress = fill.animate({ transform: [motion.matches ? 'scaleX(1)' : 'scaleX(0.2)', 'scaleX(1)'] },
+                { duration: 5000, fill: 'forwards' });
+            progress.onfinish = () => select(next, true);
+            syncPlayback();
+        };
+
+        dots.forEach((dot, i) => dot.addEventListener('click', () => select(i)));
+        motion.addEventListener('change', startProgress);
+        document.addEventListener('visibilitychange', syncPlayback);
+        controls.hidden = false;
+        startProgress();
+    }
+</script>

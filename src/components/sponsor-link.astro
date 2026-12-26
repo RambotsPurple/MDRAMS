@@ -1,0 +1,31 @@
+---
+interface Props {
+    class?: string;
+}
+---
+
+<a class:list={['sponsor-link', Astro.props.class]} href="/sponsor-page">
+    Sponsor us <span aria-hidden="true">&rarr;</span>
+</a>
+
+<script>
+    import { gsap } from 'gsap';
+
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const events = new AbortController();
+        document.querySelectorAll('.sponsor-link').forEach((link) => {
+            const fill = gsap.fromTo(link, { '--fill': '0%' }, {
+                '--fill': '100%', duration: 0.35, ease: 'power2.inOut', paused: true,
+            });
+            const update = () => {
+                if (link.matches(':hover, :focus-visible')) fill.play();
+                else fill.reverse();
+            };
+            for (const event of ['mouseenter', 'mouseleave', 'focus', 'blur']) {
+                link.addEventListener(event, update, { signal: events.signal });
+            }
+            update();
+        });
+        return () => events.abort();
+    });
+</script>

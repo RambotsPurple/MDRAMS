@@ -1,0 +1,48 @@
+---
+import SponsorGrid from '../sponsor-grid.astro';
+import { tiers } from '../../data/sponsors';
+---
+
+<section class="rounded-xs bg-white p-6 md:col-span-2 lg:p-9">
+    <h2 class="text-3xl font-bold tracking-tight">Sponsorship tiers</h2>
+    <div class="mt-5 grid gap-3">
+        {tiers.map(({ name, color, sponsors }, index) => (
+            <details open class="border-l-4" style={{ borderColor: color }}>
+                <summary class="flex cursor-pointer items-center justify-between bg-(--color-shadow-grey-50) px-5 py-3 text-xl font-bold hover:bg-(--color-shadow-grey-100)">
+                    <span class="flex items-center gap-3">
+                        {name}
+                        <span aria-hidden="true" class="flex -skew-x-12 gap-1">
+                            {Array.from({ length: tiers.length - index }, () => (
+                                <span class="h-5 w-2" style={{ backgroundColor: color }}></span>
+                            ))}
+                        </span>
+                    </span>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m4 7 6 6 6-6" />
+                    </svg>
+                </summary>
+                <SponsorGrid logos={sponsors} />
+            </details>
+        ))}
+    </div>
+</section>
+
+<style>
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary svg { transform: rotate(180deg); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        details { --motion: 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+        summary svg { transition: transform var(--motion); }
+
+        @supports (interpolate-size: allow-keywords) {
+            details::details-content {
+                interpolate-size: allow-keywords;
+                height: 0;
+                overflow: clip;
+                transition: height var(--motion), content-visibility var(--motion) allow-discrete;
+            }
+            details[open]::details-content { height: auto; }
+        }
+    }
+</style>

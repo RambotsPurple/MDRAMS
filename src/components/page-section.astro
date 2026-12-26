@@ -1,0 +1,10 @@
+---
+interface Props {
+    title: string;
+}
+---
+
+<section class="home-content py-12 text-(--color-space-indigo-900) md:py-20">
+    <h1 class="border-b-2 border-(--color-indigo-velvet-500) pb-4 text-4xl font-bold tracking-wide md:text-6xl">{Astro.props.title}</h1>
+    <slot />
+</section>

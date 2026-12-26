@@ -1,0 +1,31 @@
+---
+import SponsorGrid from '../sponsor-grid.astro';
+import { tiers } from '../../data/sponsors';
+
+const logos = tiers.flatMap(tier => tier.sponsors);
+---
+
+<section id="sponsors" aria-labelledby="sponsors-title" class="page-grid grid bg-white md:grid-cols-2">
+    <div class="page-grid flex flex-col justify-center bg-yellow-300 px-5 py-14 text-left text-black md:py-20">
+        <h2 id="sponsors-title" class="max-w-lg text-4xl font-bold tracking-tight lg:text-5xl">
+            Made possible by our sponsors
+        </h2>
+        <p class="mt-5 max-w-lg text-lg leading-relaxed">
+            Thank you for giving Mount Doug students the chance to build robots, test new ideas, and compete together.
+            Your support helps all three teams turn sketches into working machines.
+        </p>
+    </div>
+    <SponsorGrid logos={logos} variant="home" />
+</section>
+
+<style>
+    @media (min-width: 48rem) {
+        #sponsors {
+            min-height: clamp(30rem, 16rem + 18.67vw, 35rem);
+            /* Match the outer margins of the centered homepage content. */
+            --outer: max(1.25rem, min(100% - 32rem, 100% - 37.5vw));
+            --inner: clamp(2rem, 4vw, 4rem);
+        }
+        #sponsors > div { padding-inline: var(--outer) var(--inner); }
+    }
+</style>
