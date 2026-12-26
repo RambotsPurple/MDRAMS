@@ -193,11 +193,11 @@ html { scroll-padding-top: var(--header-height); }
 .site-header .nav-inner { min-height: 0; overflow: hidden; }
 .site-header .nav-links { display: flex; flex-direction: column; padding-block: 0.25rem 1rem; }
 .site-header .nav-links a { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: white; }
-.site-header .nav-links a:not(.sponsor-link) {
+.site-header .nav-links a:not(.support-cta) {
     padding-inline: 0.625rem;
     margin-inline: -0.625rem;
 }
-.site-header .nav-links .sponsor-link {
+.site-header .nav-links .support-cta {
     justify-content: center;
     gap: 0.625rem;
     margin-top: 0.5rem;
@@ -208,22 +208,22 @@ html { scroll-padding-top: var(--header-height); }
     font-weight: 700;
     outline-color: white;
 }
-.sponsor-link {
+.support-cta {
     --fill: 0%;
     background-image: linear-gradient(var(--color-yellow-300), var(--color-yellow-300));
     background-repeat: no-repeat;
     background-position: left center;
     background-size: var(--fill) 100%;
 }
-.site-header .nav-links .sponsor-link:is(:hover, :focus-visible),
-.sponsor-link:is(:hover, :focus-visible) {
+.site-header .nav-links .support-cta:is(:hover, :focus-visible),
+.support-cta:is(:hover, :focus-visible) {
     --fill: 100%;
     background-color: white;
     color: var(--color-space-indigo-950);
 }
 @media (prefers-reduced-motion: no-preference) {
-    .sponsor-link span { transition: transform 220ms ease-out; }
-    .sponsor-link:is(:hover, :focus-visible) span { transform: translateX(4px); }
+    .support-cta span { transition: transform 220ms ease-out; }
+    .support-cta:is(:hover, :focus-visible) span { transform: translateX(4px); }
 }
 @media (min-width: 768px) {
     .site-header .nav-shell { position: relative; }
@@ -232,7 +232,7 @@ html { scroll-padding-top: var(--header-height); }
     .site-header .nav-links a { pointer-events: auto; }
     .site-header .nav-inner { overflow: visible; }
     .site-header .nav-links { flex-direction: row; align-items: center; justify-content: center; gap: 1.5rem; padding: 0; }
-    .site-header .nav-links .sponsor-link { position: absolute; right: 0; margin-top: 0; min-height: 2.375rem; }
+    .site-header .nav-links .support-cta { position: absolute; right: 0; margin-top: 0; min-height: 2.375rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .site-header, .site-header .nav-panel, .site-header .menu-icon::after { transition: none; }

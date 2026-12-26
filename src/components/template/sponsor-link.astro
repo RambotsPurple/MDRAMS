@@ -4,7 +4,7 @@ interface Props {
 }
 ---
 
-<a class:list={['sponsor-link', Astro.props.class]} href="/sponsor-page">
+<a class:list={['support-cta', Astro.props.class]} href="/sponsor-page">
     Sponsor us <span aria-hidden="true">&rarr;</span>
 </a>
 
@@ -13,7 +13,7 @@ interface Props {
 
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         const events = new AbortController();
-        document.querySelectorAll('.sponsor-link').forEach((link) => {
+        document.querySelectorAll('.support-cta').forEach((link) => {
             const fill = gsap.fromTo(link, { '--fill': '0%' }, {
                 '--fill': '100%', duration: 0.35, ease: 'power2.inOut', paused: true,
             });
