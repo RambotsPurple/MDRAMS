@@ -11,7 +11,7 @@ const { title, href } = Astro.props;
 <section class="flex flex-col items-start justify-center rounded-xs bg-(--color-indigo-velvet-700) p-6 text-white lg:p-9">
     <h2 class="text-3xl font-bold tracking-tight lg:text-4xl">{title}</h2>
     <p class="mt-3 text-lg text-(--color-indigo-velvet-100)"><slot /></p>
-    <a href="src/assets/media/Sponsorship Package.pdf" download
+    <a href={href} download
         class="mt-6 inline-flex items-center gap-4 rounded-xs bg-white px-5 py-3 text-lg font-bold text-(--color-indigo-velvet-700) [&[href]]:hover:bg-(--color-indigo-velvet-100) aria-disabled:cursor-not-allowed aria-disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         Download now
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

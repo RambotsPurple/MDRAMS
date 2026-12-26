@@ -1,5 +1,6 @@
 ---
 import Layout from '../layout/layout.astro';
+import packageUrl from '../assets/media/Sponsorship Package.pdf?url';
 import DownloadCard from '../components/template/download-card.astro';
 import SponsorshipTiers from '../components/sponsor-page/sponsorship-tiers.astro';
 ---
@@ -19,7 +20,7 @@ import SponsorshipTiers from '../components/sponsor-page/sponsorship-tiers.astro
                 </p>
             </section>
 
-            <DownloadCard title="Sponsorship package" href="/sponsorship-package.pdf">
+            <DownloadCard title="Sponsorship package" href={packageUrl}>
                 Meet our teams and explore our four sponsorship tiers.
             </DownloadCard>
 
