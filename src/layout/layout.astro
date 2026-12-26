@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import Navbar from "../components/navbar.astro";
-import Footer from "../components/footer.astro";
+import Navbar from "../components/template/navbar.astro";
+import Footer from "../components/template/footer.astro";
 ---
 
 <!doctype html>
@@ -9,7 +9,8 @@ import Footer from "../components/footer.astro";
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width">
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/logo-black.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+		<link rel="icon" href="/logo-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 		<meta name="generator" content={Astro.generator} />
 		<title>{Astro.props.title}</title>
 	</head>

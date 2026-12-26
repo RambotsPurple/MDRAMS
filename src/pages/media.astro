@@ -1,8 +1,8 @@
 ---
-import PageSection from '../components/page-section.astro';
+import PageSection from '../components/template/page-section.astro';
 import PhotoGallery from '../components/media/photo-gallery.astro';
 import Layout from '../layout/layout.astro';
-import teamPhoto from '../assets/media/hero.jpg';
+import teamPhoto from '../assets/media/hero/hero.jpg';
 
 const photos = [
     {
@@ -13,7 +13,7 @@ const photos = [
 ];
 ---
 
-<Layout title="Media | Mount Doug Robotics">
+<Layout title="Media | MDRAMBOTS">
     <PageSection title="Media">
         <PhotoGallery photos={photos} />
         <a href="https://www.instagram.com/mdrambots/" class="mt-8 inline-block rounded-xs bg-(--color-indigo-velvet-600) px-5 py-3 font-bold text-white hover:bg-(--color-indigo-velvet-700)">

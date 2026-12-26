@@ -1,22 +1,17 @@
 ---
-import { existsSync } from 'node:fs';
-import PageSection from '../components/page-section.astro';
+import PageSection from '../components/template/page-section.astro';
 import ResourceCards from '../components/resources/resource-cards.astro';
 import ResourceCollection from '../components/resources/resource-collection.astro';
 import { collections, resources } from '../data/resources';
 import Layout from '../layout/layout.astro';
 
-const portfolioUrl = '/portfolio.pdf';
-const hasPortfolio = existsSync(`public${portfolioUrl}`);
 ---
 
-<Layout title="Resources | Mount Doug Robotics">
+<Layout title="Resources | MDRAMBOTS">
     <PageSection title="Resources">
         <ResourceCards resources={resources} />
         {collections.map(collection => <ResourceCollection {...collection} />)}
-
         <div class="mt-8 flex flex-wrap gap-6 font-bold text-(--color-indigo-velvet-600)">
-            {hasPortfolio && <a class="hover:underline" href={portfolioUrl} download>Download our portfolio (PDF)</a>}
             <a class="hover:underline" href="mailto:mdrambots@gmail.com?subject=Community%20outreach">Email us about outreach &rarr;</a>
         </div>
     </PageSection>

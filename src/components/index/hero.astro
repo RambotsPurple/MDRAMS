@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
-import SponsorLink from '../sponsor-link.astro';
-import hero from '../../assets/media/hero.jpg';
+import SponsorLink from '../template/sponsor-link.astro';
+import hero from '../../assets/media/hero/hero.jpg';
 
 const extras = import.meta.glob<{ default: ImageMetadata }>(
     '../../assets/media/hero/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF,Heic,HEIF}',
